@@ -7,10 +7,13 @@ let package = Package(
     name: "DevelopKit",
 	platforms: [.iOS(.v15)],
     products: [
-		/// 只做聚合不放具体实现
+		// 只做聚合不放具体实现, 可以放一些公共的类型定义, 其他模块都依赖它(引入UIKit和RxSwift)
         .library(name: "DevelopKit", targets: ["DevelopKit"]),
-		.library(name: "DevelopRx", targets: ["DevelopRx"]),
+		// UIKit相关的工具库，其他模块都依赖它(引入UIKit但不引入RxSwift)
 		.library(name: "DevelopUIKit", targets: ["DevelopUIKit"]),
+		// RxSwift相关的工具库，其他模块都依赖它(引入RxSwift但不引入UIKit)
+		.library(name: "DevelopRx", targets: ["DevelopRx"]),
+		// 最基础的工具库，其他模块都依赖它(不引入UIKit和RxSwift)
 		.library(name: "DevelopFoundation", targets: ["DevelopFoundation"]),
     ],
 	dependencies: [
