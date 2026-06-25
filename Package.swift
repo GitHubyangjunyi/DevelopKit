@@ -29,6 +29,7 @@ let package = Package(
 					"SnapKit",
 					.target(name: "DevelopUIKit"),
 					.target(name: "DevelopFoundation"),
+					.target(name: "DevelopRx"),
 				]
         ),
 		.target(name: "DevelopRx",

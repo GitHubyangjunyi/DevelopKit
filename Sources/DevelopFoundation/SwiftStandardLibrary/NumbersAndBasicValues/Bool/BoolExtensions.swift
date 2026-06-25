@@ -33,3 +33,13 @@ public extension Bool {
 		!self
 	}
 }
+
+public extension Optional where Wrapped == Bool {
+	var orFlase: Wrapped {
+		or(false)
+	}
+	
+	var orTrue: Wrapped {
+		or(true)
+	}
+}

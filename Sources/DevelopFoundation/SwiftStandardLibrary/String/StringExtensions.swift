@@ -396,3 +396,31 @@ public extension ExpressibleByStringLiteral {
 		return (self as! String).trimmingCharacters(in: characterSet)
 	}
 }
+
+public extension Optional where Wrapped: ExpressibleByStringLiteral {
+	var orEmpty: Wrapped { self ?? "" }
+	
+	var isNotEmptyString: Bool {
+		return !isEmptyString
+	}
+	/// 判断Optional<String>类型是否为空(.none或Wrapped为空字符串)
+	var isEmptyString: Bool {
+		switch self {
+		case .some(let wrapped): return (wrapped as! String).isEmpty
+		case .none: return true
+		}
+	}
+	/// 返回有效的字符串或空字符串
+	var validString: Wrapped {
+		isEmptyString ? "" : unsafelyUnwrapped
+	}
+	
+	func validStringOr(_ defaultValue: Wrapped) -> Wrapped {
+		validStringOrNone.or(defaultValue)
+	}
+	
+	/// 返回有效的字符串或.none
+	var validStringOrNone: Self {
+		isEmptyString ? .none : unsafelyUnwrapped
+	}
+}

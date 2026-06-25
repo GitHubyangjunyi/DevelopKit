@@ -1030,3 +1030,12 @@ public extension UIView {
 		self.layer.addSublayer(borderLayer)
 	}
 }
+
+public extension UIView {
+	/// 添加子视图(通过@ArrayBuilder创建)
+	/// - Parameter builder: 子视图构建方法
+	func addSubviews(@ArrayBuilder<UIView> builder: () -> [UIView]) {
+		let subviews = builder()
+		addSubviews(subviews)
+	}
+}
