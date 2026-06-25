@@ -59,15 +59,15 @@ public extension ObservableConvertibleType {
 	}
 	
 	// MARK: - 将固定的元素发送给指定的Observers
-	public func assign<T, Observer: ObserverType>(_ designated: @escaping @autoclosure () -> T, to observers: Observer...) -> Observable<Element> where Observer.Element == T {
+	func assign<T, Observer: ObserverType>(_ designated: @escaping @autoclosure () -> T, to observers: Observer...) -> Observable<Element> where Observer.Element == T {
 		assign(designated(), to: observers)
 	}
 	
-	public func assign<T, Observer: ObserverType>(_ designated: @escaping @autoclosure () -> T, to observers: Observer...) -> Observable<Element> where Observer.Element == T? {
+	func assign<T, Observer: ObserverType>(_ designated: @escaping @autoclosure () -> T, to observers: Observer...) -> Observable<Element> where Observer.Element == T? {
 		assign(designated(), to: observers)
 	}
 	
-	public func assign<T, Observers: Sequence>(_ designated: @escaping @autoclosure () -> T, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == T {
+	func assign<T, Observers: Sequence>(_ designated: @escaping @autoclosure () -> T, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == T {
 		let designated = designated()
 		let onNext: (Element) throws -> Void = { _ in
 			observers.forEach { observer in
@@ -77,7 +77,7 @@ public extension ObservableConvertibleType {
 		return asObservable().do(onNext: onNext)
 	}
 	
-	public func assign<T, Observers: Sequence>(_ designated: @escaping @autoclosure () -> T, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == T? {
+	func assign<T, Observers: Sequence>(_ designated: @escaping @autoclosure () -> T, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == T? {
 		let designated = designated()
 		let onNext: (Element) throws -> Void = { _ in
 			observers.forEach { observer in
@@ -88,15 +88,15 @@ public extension ObservableConvertibleType {
 	}
 	
 	// MARK: - 将转换后的元素发送给指定的Observers | 返回原序列
-	public func assign<Transformed, Observer: ObserverType>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observer...) -> Observable<Element> where Observer.Element == Transformed {
+	func assign<Transformed, Observer: ObserverType>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observer...) -> Observable<Element> where Observer.Element == Transformed {
 		assign(transform, to: observers)
 	}
 	
-	public func assign<Transformed, Observer: ObserverType>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observer...) -> Observable<Element> where Observer.Element == Transformed? {
+	func assign<Transformed, Observer: ObserverType>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observer...) -> Observable<Element> where Observer.Element == Transformed? {
 		assign(transform, to: observers)
 	}
 	
-	public func assign<Transformed, Observers: Sequence>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Transformed {
+	func assign<Transformed, Observers: Sequence>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Transformed {
 		let onNext: (Element) throws -> Void = { element in
 			let transformed = try transform(element)
 			observers.forEach { observer in
@@ -106,7 +106,7 @@ public extension ObservableConvertibleType {
 		return asObservable().do(onNext: onNext)
 	}
 	
-	public func assign<Transformed, Observers: Sequence>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Transformed? {
+	func assign<Transformed, Observers: Sequence>(_ transform: @escaping (Element) throws -> Transformed, to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Transformed? {
 		let onNext: (Element) throws -> Void = { element in
 			let transformed = try transform(element)
 			observers.forEach { observer in
@@ -120,21 +120,21 @@ public extension ObservableConvertibleType {
 	/// 利用旁路特性为观察者赋值
 	/// - Parameter observers: 观察者类型
 	/// - Returns: Observable<Element>
-	public func assign<Observer>(to observers: Observer...) -> Observable<Element> where Observer: ObserverType, Observer.Element == Element {
+	func assign<Observer>(to observers: Observer...) -> Observable<Element> where Observer: ObserverType, Observer.Element == Element {
 		assign(to: observers)
 	}
 	
 	/// 利用旁路特性为观察者赋值
 	/// - Parameter observers: 观察者类型
 	/// - Returns: Observable<Element?>
-	public func assign<Observer>(to observers: Observer...) -> Observable<Element> where Observer: ObserverType, Observer.Element == Element? {
+	func assign<Observer>(to observers: Observer...) -> Observable<Element> where Observer: ObserverType, Observer.Element == Element? {
 		assign(to: observers)
 	}
 	
 	/// 利用旁路特性为观察者赋值
 	/// - Parameter observers: 观察者类型
 	/// - Returns: Observable<Element>
-	public func assign<Observers: Sequence>(to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Element {
+	func assign<Observers: Sequence>(to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Element {
 		let onNext: (Element) -> Void = { element in
 			observers.forEach { observer in
 				observer.onNext(element)
@@ -146,7 +146,7 @@ public extension ObservableConvertibleType {
 	/// 利用旁路特性为观察者赋值
 	/// - Parameter observers: 观察者类型
 	/// - Returns: Observable<Element?>
-	public func assign<Observers: Sequence>(to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Element? {
+	func assign<Observers: Sequence>(to observers: Observers) -> Observable<Element> where Observers.Element: ObserverType, Observers.Element.Element == Element? {
 		let onNext: (Element) -> Void = { element in
 			observers.forEach { observer in
 				observer.onNext(element)
@@ -160,7 +160,7 @@ public extension ObservableConvertibleType {
 	///   - blockByError: 发生Error时是否继续执行下一步
 	///   - nextStep: 下一步执行的Closure
 	@discardableResult
-	public func then(blockByError: Bool = false, _ nextStep: @escaping (Error?) -> Void) -> Disposable {
+	func then(blockByError: Bool = false, _ nextStep: @escaping (Error?) -> Void) -> Disposable {
 		asObservable()
 			.ignoreElements()
 			.asCompletable()

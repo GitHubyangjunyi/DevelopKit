@@ -151,7 +151,7 @@ public extension GD where Base: UIButton {
 	/// - Parameters:
 	///   - style: 图片位置
 	///   - spacing: 按钮图片与文字之间的间隔
-	func imagePosition(style: ButtonImagePosition, spacing: CGFloat) {
+	@MainActor func imagePosition(style: ButtonImagePosition, spacing: CGFloat) {
 		//得到imageView和titleLabel的宽高
 		let imageWidth = base.imageView?.frame.size.width
 		let imageHeight = base.imageView?.frame.size.height

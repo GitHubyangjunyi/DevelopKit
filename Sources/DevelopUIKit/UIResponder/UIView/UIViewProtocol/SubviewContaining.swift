@@ -13,7 +13,7 @@ protocol SubviewContaining {}
 extension UIView: SubviewContaining {}
 
 extension SubviewContaining where Self: UIView {
-	func add<SubView: UIView>(subView: SubView, @ArrayBuilder<NSLayoutConstraint> constraintsBuilder: (SubView) -> [NSLayoutConstraint]) {
+	@MainActor func add<SubView: UIView>(subView: SubView, @ArrayBuilder<NSLayoutConstraint> constraintsBuilder: (SubView) -> [NSLayoutConstraint]) {
 		subView.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(subView)
 		let constraints = constraintsBuilder(subView)

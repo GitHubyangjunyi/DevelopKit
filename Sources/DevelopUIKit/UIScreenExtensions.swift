@@ -54,7 +54,7 @@ public extension UIScreen {
 
 public extension UIScreen {
 	/// 是否横屏
-	public static var isLandscape: Bool {
+	static var isLandscape: Bool {
 		return UIApplication.shared.windows.first?.windowScene?.interfaceOrientation.isLandscape ?? false
 	}
 }

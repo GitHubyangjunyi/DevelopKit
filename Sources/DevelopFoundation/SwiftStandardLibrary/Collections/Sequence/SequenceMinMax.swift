@@ -14,7 +14,7 @@ public extension Sequence {
 		on keyPath: KeyPath<Element, T>,
 		by areInIncreasingOrder: (T, T) -> Bool = (<)
 	) -> Element? {
-		min(by: { areInIncreasingOrder($0[keyPath: keyPath], $1[keyPath: keyPath]) })
+		self.min(by: { areInIncreasingOrder($0[keyPath: keyPath], $1[keyPath: keyPath]) })
 	}
 	
 	/// 根据key path获取最大元素
@@ -22,7 +22,7 @@ public extension Sequence {
 		on keyPath: KeyPath<Element, T>,
 		by areInIncreasingOrder: (T, T) -> Bool = (<)
 	) -> Element? {
-		max(by: { areInIncreasingOrder($0[keyPath: keyPath], $1[keyPath: keyPath]) })
+		self.max(by: { areInIncreasingOrder($0[keyPath: keyPath], $1[keyPath: keyPath]) })
 	}
 	
 	/// 根据key path获取最大元素，当keyPath值相等时取最后一个元素

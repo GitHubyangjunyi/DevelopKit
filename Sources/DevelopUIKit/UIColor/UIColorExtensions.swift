@@ -26,7 +26,7 @@ public extension UIColor {
 	/// - Parameters:
 	///   - x: 0...0.8
 	///   - y: 0...0.9
-	public convenience init(x: Double, y: Double) {
+	convenience init(x: Double, y: Double) {
 		let z = 1.0 - x - y
 		let Y = 1.0
 		let X = (Y / y) * x
@@ -240,7 +240,7 @@ private extension UIColor {
 
 public extension UIColor {
 	/// 基于亮度的对比色（自动选择黑或白）
-	public var contrastColor: UIColor {
+	var contrastColor: UIColor {
 		var red: CGFloat = 0
 		var green: CGFloat = 0
 		var blue: CGFloat = 0

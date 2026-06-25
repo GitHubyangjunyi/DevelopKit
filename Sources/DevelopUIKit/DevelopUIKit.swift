@@ -14,23 +14,23 @@ extension UIRectCorner: @retroactive CaseIterable {
 }
 
 public extension CACornerMask {
-	public static var topLeft: CACornerMask {
+	static var topLeft: CACornerMask {
 		.layerMinXMinYCorner
 	}
 	
-	public static var topRight: CACornerMask {
+	static var topRight: CACornerMask {
 		.layerMaxXMinYCorner
 	}
 	
-	public static var bottomLeft: CACornerMask {
+	static var bottomLeft: CACornerMask {
 		.layerMinXMaxYCorner
 	}
 	
-	public static var bottomRight: CACornerMask {
+	static var bottomRight: CACornerMask {
 		.layerMaxXMaxYCorner
 	}
 	
-	public static var allCorners: CACornerMask {
+	static var allCorners: CACornerMask {
 		[
 			.layerMinXMinYCorner,
 			.layerMaxXMinYCorner,

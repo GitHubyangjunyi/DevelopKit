@@ -17,7 +17,7 @@ public struct QRCodeImageFactory {
 	///   - logoSize: logo的大小
 	///   - logoRoundCorner: logo的圆角大小，设置则有，不设置则没有
 	/// - Returns: UIImage
-	public static func qrCodeImage(content: String,
+	@MainActor public static func qrCodeImage(content: String,
 							size: CGSize,
 							isLogo: Bool = true,
 							logo: UIImage? = nil,
@@ -55,7 +55,7 @@ public struct QRCodeImageFactory {
 	///   - logoSize: 水印图片的大小
 	///   - waterImg: 水印图片
 	/// - Returns: 添加水印图片后，清晰的二维码图片
-	public static func getHDImgWithCIImage(with image: CIImage, size: CGSize, logoSize: CGSize?, waterImg: UIImage) -> UIImage? {
+	@MainActor public static func getHDImgWithCIImage(with image: CIImage, size: CGSize, logoSize: CGSize?, waterImg: UIImage) -> UIImage? {
 		let extent = image.extent.integral
 		let scale = min(size.width / extent.width, size.height / extent.height)
 		// 1.创建bitmap

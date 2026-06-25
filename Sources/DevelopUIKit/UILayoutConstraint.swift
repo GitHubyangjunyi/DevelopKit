@@ -20,36 +20,36 @@ public struct UILayoutConstraint {
 }
 
 public extension CGFloat {
-	public var constraint: UILayoutConstraint {
+	var constraint: UILayoutConstraint {
 		constraint(priority: .required)
 	}
 	
-	public func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
+	func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
 		UILayoutConstraint(constant: self, priority: priority)
 	}
 }
 
 public extension Double {
-	public var constraint: UILayoutConstraint {
+	var constraint: UILayoutConstraint {
 		constraint(priority: .required)
 	}
 	
-	public func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
+	func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
 		UILayoutConstraint(constant: self, priority: priority)
 	}
 }
 
 public extension Int {
-	public var constraint: UILayoutConstraint {
+	var constraint: UILayoutConstraint {
 		constraint(priority: .required)
 	}
 	
-	public func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
+	func constraint(priority: UILayoutPriority) -> UILayoutConstraint {
 		UILayoutConstraint(constant: Double(self), priority: priority)
 	}
 }
 
-extension UILayoutPriority: ExpressibleByFloatLiteral {
+extension UILayoutPriority: @retroactive ExpressibleByFloatLiteral {
 	public typealias FloatLiteralType = Float
 	
 	public init(floatLiteral value: FloatLiteralType) {
@@ -57,7 +57,7 @@ extension UILayoutPriority: ExpressibleByFloatLiteral {
 	}
 }
 
-extension UILayoutPriority: ExpressibleByIntegerLiteral {
+extension UILayoutPriority: @retroactive ExpressibleByIntegerLiteral {
 	public typealias IntegerLiteralType = Int
 	
 	public init(integerLiteral value: IntegerLiteralType) {

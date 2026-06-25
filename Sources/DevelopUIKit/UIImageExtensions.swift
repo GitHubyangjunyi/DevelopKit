@@ -18,7 +18,7 @@ public extension GD where Base: UIImage {
 	///   - corners: 切圆角的方式
 	///   - imageSize: 图片的大小
 	/// - Returns: 剪切后的图片
-	func isRoundCorner(radius: CGFloat = 3, byRoundingCorners corners: UIRectCorner = .allCorners, imageSize: CGSize?) -> UIImage? {
+	@MainActor func isRoundCorner(radius: CGFloat = 3, byRoundingCorners corners: UIRectCorner = .allCorners, imageSize: CGSize?) -> UIImage? {
 		var drawSize = imageSize ?? base.size
 		if drawSize.width <= 0 || drawSize.height <= 0 {
 			drawSize = base.size
@@ -57,7 +57,7 @@ public extension GD where Base: UIImage {
 	// MARK: 1.2、设置圆形图片
 	/// 设置圆形图片
 	/// - Returns: 圆形图片
-	func isCircleImage() -> UIImage? {
+	@MainActor func isCircleImage() -> UIImage? {
 		return isRoundCorner(radius: (self.base.size.width < self.base.size.height ? self.base.size.width : self.base.size.height) / 2.0, byRoundingCorners: .allCorners, imageSize: self.base.size)
 	}
 }

@@ -30,7 +30,7 @@ public protocol InstanceFactory {
 
 public extension Configurable {
 	@discardableResult
-	public mutating func configure(_ configurator: (inout Self) -> Void) -> Self {
+	mutating func configure(_ configurator: (inout Self) -> Void) -> Self {
 		configurator(&self)
 		return self
 	}
@@ -45,7 +45,7 @@ public extension InstanceFactory where Self: SimpleConfigurable {
 
 public extension ClassConfigurable {
 	@discardableResult
-	public func configure(_ configurator: (Self) -> Void) -> Self {
+	func configure(_ configurator: (Self) -> Void) -> Self {
 		configurator(self)
 		return self
 	}
@@ -53,7 +53,7 @@ public extension ClassConfigurable {
 
 public extension ClassNewInstanceConfigurable {
 	/// 工厂类方法，创建对象
-	public static func make(_ configurator: (inout Self) -> Void) -> Self {
+	static func make(_ configurator: (inout Self) -> Void) -> Self {
 		var retval = Self()
 		configurator(&retval)
 		return retval

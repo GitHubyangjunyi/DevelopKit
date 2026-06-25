@@ -12,29 +12,29 @@ import DevelopFoundation
 // MARK: -- 过滤
 public extension ObservableType where Element: Sequence {
 	/// 过滤序列中的元素
-	public func filter(_ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
+	func filter(_ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
 		return self.map { $0.filter(predicate) }
 	}
 	
 	/// 映射序列中的元素
-	public func map<T>(_ transform: @escaping (Element.Element) -> T) -> Observable<[T]> {
+	func map<T>(_ transform: @escaping (Element.Element) -> T) -> Observable<[T]> {
 		return self.map { $0.map(transform) }
 	}
 	
 	/// 紧凑映射序列中的元素
-	public func compactMap<T>(_ transform: @escaping (Element.Element) -> T?) -> Observable<[T]> {
+	func compactMap<T>(_ transform: @escaping (Element.Element) -> T?) -> Observable<[T]> {
 		return self.map { $0.compactMap(transform) }
 	}
 	
 	/// 过滤，静态bool值是否过滤
-	public func filter(if condition: Bool, _ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
+	func filter(if condition: Bool, _ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
 		return self.map { items in
 			condition ? items.filter(predicate) : Array(items)
 		}
 	}
 	
 	/// 过滤，动态Observable<bool>来是否过滤数据
-	public func filter(when condition: Observable<Bool>, _ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
+	func filter(when condition: Observable<Bool>, _ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
 		return self.withLatestFrom(condition) { items, shouldFilter in
 			shouldFilter ? items.filter(predicate) : Array(items)
 		}

@@ -277,7 +277,7 @@ public extension Array where Element: UIView {
 	
 	/// 将UIView的数组包装的StackView里
 	/// - Returns: The stack view wrapping the given view array as arranged subviews.
-	func embedInStackView(
+	@MainActor func embedInStackView(
 		axis: NSLayoutConstraint.Axis = .vertical,
 		distribution: UIStackView.Distribution = .fill,
 		alignment: UIStackView.Alignment = .leading,
@@ -697,7 +697,7 @@ public extension UIView.AutoresizingMask {
 
 
 /// 隐藏键盘
-func dismissKeyboard() {
+@MainActor func dismissKeyboard() {
 	/// to: 指定参数为nil, 此方法会将Action发送给当前的第一响应者, 从而达到隐藏键盘的效果
 	UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
 }
@@ -716,7 +716,7 @@ public extension GD where Base: UIView {
 	/// - Parameters:
 	///   - direction: 裁剪的上下左右的边角设置
 	///   - cornerRadius: 圆弧数值
-	func clipRectCorner(direction: UIRectCorner, cornerRadius: CGFloat) {
+	@MainActor func clipRectCorner(direction: UIRectCorner, cornerRadius: CGFloat) {
 		let cornerSize = CGSize(width:cornerRadius, height:cornerRadius)
 		let maskPath = UIBezierPath(roundedRect: base.bounds, byRoundingCorners: direction, cornerRadii: cornerSize)
 		let maskLayer = CAShapeLayer()
@@ -728,7 +728,7 @@ public extension GD where Base: UIView {
 	
 	/// 移除所有子View，可选择性忽略指定tag的子View
 	/// - Parameter tag: 需要忽略的子View的tag（传nil则移除所有）
-	func removeAllSubviews(ignore tag: Int? = nil) {
+	@MainActor func removeAllSubviews(ignore tag: Int? = nil) {
 		base.subviews
 			.filter { $0.tag != tag }  // 过滤掉需要忽略的View
 			.forEach { $0.removeFromSuperview() }
@@ -742,7 +742,7 @@ public extension GD where Base: UIView {
 	///   - locations: ranage 0 - 1   count == colors.count
 	///   - statrPoint: statr
 	///   - endPoint: end
-	func setBackgroundColors(_ frame: CGRect, at view: UIView, _ colors: [UIColor], _ locations: [NSNumber], _ statrPoint: CGPoint, _ endPoint: CGPoint){
+	@MainActor func setBackgroundColors(_ frame: CGRect, at view: UIView, _ colors: [UIColor], _ locations: [NSNumber], _ statrPoint: CGPoint, _ endPoint: CGPoint){
 		let gradientLayer = CAGradientLayer()
 		gradientLayer.frame = frame
 		view.layer.addSublayer(gradientLayer)
@@ -759,7 +759,7 @@ public extension GD where Base: UIView {
 	///   - space: 虚线间距
 	///   - cornerRadius: view圆角
 	///   - color: 虚线颜色
-	func drawBoardDottedLine(width: CGFloat,
+	@MainActor func drawBoardDottedLine(width: CGFloat,
 							 length: CGFloat,
 							 space: CGFloat,
 							 cornerRadius: CGFloat,
@@ -785,7 +785,7 @@ public extension GD where Base: UIView {
 	/// 获取特定位置的颜色
 	/// - parameter at: 位置
 	/// - returns: 颜色
-	func pickColor(at position: CGPoint) -> UIColor? {
+	@MainActor func pickColor(at position: CGPoint) -> UIColor? {
 		
 		// 用来存放目标像素值
 		var pixel = [UInt8](repeatElement(0, count: 4))
@@ -811,7 +811,7 @@ public extension GD where Base: UIView {
 	/// 获取多个点的颜色值
 	/// - Parameter positions: 点的位置
 	/// - Returns: 颜色
-	func blendColors(at positions: [CGPoint]) -> UIColor? {
+	@MainActor func blendColors(at positions: [CGPoint]) -> UIColor? {
 		// 计算平均颜色的初始值
 		var totalRed: CGFloat = 0.0
 		var totalGreen: CGFloat = 0.0
@@ -866,7 +866,7 @@ public extension GD where Base: UIView {
 	 *
 	 *  @param radian 旋转的弧度
 	 */
-	func rotate(by radian: CGFloat) {
+	@MainActor func rotate(by radian: CGFloat) {
 		var transform = base.layer.affineTransform()
 		transform = transform.rotated(by: radian)
 		base.layer.setAffineTransform(transform)
@@ -894,20 +894,20 @@ public extension UIView {
 // MARK: -- 设置圆角、边框、阴影
 public extension GD where Base: UIView {
 	
-	@discardableResult
+	@MainActor @discardableResult
 	func setCornerRadius(_ radius: CGFloat) -> Base {
 		base.clipsToBounds = true
 		base.layer.cornerRadius = radius
 		return base
 	}
 	
-	@discardableResult
+	@MainActor @discardableResult
 	func setBorderColor(_ color: UIColor)-> Base {
 		base.layer.borderColor = color.cgColor
 		return base
 	}
 	
-	@discardableResult
+	@MainActor @discardableResult
 	func setBorderWidth(_ width: CGFloat)-> Base {
 		base.layer.borderWidth = width
 		return base
@@ -918,7 +918,7 @@ public extension GD where Base: UIView {
 	///   - cornerRadius: 圆角
 	///   - borderWidth: 宽度
 	///   - borderColor: 颜色
-	func setCornerRadius(cornerRadius: CGFloat, borderWidth: CGFloat, borderColor: UIColor) {
+	@MainActor func setCornerRadius(cornerRadius: CGFloat, borderWidth: CGFloat, borderColor: UIColor) {
 		setCornerRadius(cornerRadius)
 		setBorderWidth(borderWidth)
 		setBorderColor(borderColor)

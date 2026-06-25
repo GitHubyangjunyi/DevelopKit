@@ -11,7 +11,7 @@ import CoreMedia
 
 public extension UIImageView {
 	
-	public func loadGif(name: String) {
+	func loadGif(name: String) {
 		DispatchQueue.global().async {
 			let image = UIImage.gif(name: name)
 			DispatchQueue.main.async {
@@ -20,7 +20,7 @@ public extension UIImageView {
 		}
 	}
 	
-	public func loadGif(asset: String) {
+	func loadGif(asset: String) {
 		DispatchQueue.global().async {
 			let image = UIImage.gif(asset: asset)
 			DispatchQueue.main.async {
@@ -32,7 +32,7 @@ public extension UIImageView {
 
 public extension UIImage {
 	
-	public class func gif(data: Data) -> UIImage? {
+	class func gif(data: Data) -> UIImage? {
 		// Create source from data
 		guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
 			return nil
@@ -40,7 +40,7 @@ public extension UIImage {
 		return UIImage.animatedImageWithSource(source)
 	}
 	
-	public class func gif(url: String) -> UIImage? {
+	class func gif(url: String) -> UIImage? {
 		// Validate URL
 		guard let bundleURL = URL(string: url) else {
 			print("SwiftGif: This image named \"\(url)\" does not exist")
@@ -56,7 +56,7 @@ public extension UIImage {
 		return gif(data: imageData)
 	}
 	
-	public class func gif(name: String) -> UIImage? {
+	class func gif(name: String) -> UIImage? {
 		guard let bundleURL = Bundle.main
 			.url(forResource: name, withExtension: "gif") else {
 			print("SwiftGif: This image named \"\(name)\" does not exist")
@@ -71,7 +71,7 @@ public extension UIImage {
 		return gif(data: imageData)
 	}
 	
-	public class func gif(asset: String) -> UIImage? {
+	class func gif(asset: String) -> UIImage? {
 		// Create source from assets catalog
 		guard let dataAsset = NSDataAsset(name: asset) else {
 			return nil

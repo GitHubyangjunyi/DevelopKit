@@ -19,12 +19,12 @@ public struct GD<Base> {
 public protocol GDCompatible { }
 
 public extension GDCompatible {
-	public static var gd: GD<Self>.Type {
+	static var gd: GD<Self>.Type {
 		get { GD<Self>.self }
 		set { }
 	}
 	
-	public var gd: GD<Self> {
+	var gd: GD<Self> {
 		get { GD(self) }
 		set { }
 	}

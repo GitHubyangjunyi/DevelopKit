@@ -12,7 +12,7 @@ public protocol Convertable {
 }
 
 public extension Convertable {
-	public func `as`<T>(_ type: T.Type) -> T? {
+	func `as`<T>(_ type: T.Type) -> T? {
 		self as? T
 	}
 }
@@ -21,7 +21,7 @@ extension NSObject: Convertable {}
 extension Optional: Convertable {}
 
 public extension Error {
-	public func `as`<T>(_ type: T.Type) -> T? {
+	func `as`<T>(_ type: T.Type) -> T? {
 		self as? T
 	}
 }

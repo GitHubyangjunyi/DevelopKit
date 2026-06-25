@@ -14,7 +14,7 @@ extension GD where Base: UILabel {
 	/// - Parameters:
 	///   - lineSpace: 行间距
 	///   - wordSpace: 字间距
-	public func changeLabelRowSpace(lineSpace: CGFloat, wordSpace: CGFloat) {
+	@MainActor public func changeLabelRowSpace(lineSpace: CGFloat, wordSpace: CGFloat) {
 		guard let content = base.text else { return }
 		let attributedString : NSMutableAttributedString = NSMutableAttributedString(string: content)
 		let paragraphStyle : NSMutableParagraphStyle = NSMutableParagraphStyle()
@@ -28,7 +28,7 @@ extension GD where Base: UILabel {
 	/// 指定Label显示的字的个数
 	///
 	/// - Parameter number: 个数
-	public func specifiesTheNumberOfWordsToDisplay(number: Int) {
+	@MainActor public func specifiesTheNumberOfWordsToDisplay(number: Int) {
 		guard let content = base.text else {return}
 		let attributedString : NSMutableAttributedString = NSMutableAttributedString(string: content)
 		if content.count < number {return}
@@ -41,49 +41,49 @@ extension GD where Base: UILabel {
 public extension UILabel {
 	
 	@discardableResult
-	public func withText(_ text: String) -> UILabel {
+	func withText(_ text: String) -> UILabel {
 		self.text = text
 		return self
 	}
 	
 	@discardableResult
-	public func withTextColor(_ textColor: UIColor) -> UILabel {
+	func withTextColor(_ textColor: UIColor) -> UILabel {
 		self.textColor = textColor
 		return self
 	}
 	
 	@discardableResult
-	public func withFont(_ font: UIFont) -> UILabel {
+	func withFont(_ font: UIFont) -> UILabel {
 		self.font = font
 		return self
 	}
 	
 	@discardableResult
-	public func withBackgroundColor(_ color: UIColor) -> UILabel {
+	func withBackgroundColor(_ color: UIColor) -> UILabel {
 		self.backgroundColor = color
 		return self
 	}
 	
 	@discardableResult
-	public func withTextAligment(_ aligment: NSTextAlignment) -> UILabel {
+	func withTextAligment(_ aligment: NSTextAlignment) -> UILabel {
 		self.textAlignment = aligment
 		return self
 	}
 	
 	@discardableResult
-	public func withNumberOfLines(_ lines: Int) -> UILabel {
+	func withNumberOfLines(_ lines: Int) -> UILabel {
 		self.numberOfLines = lines
 		return self
 	}
 	
 	@discardableResult
-	public func withHidden(_ isHide: Bool) -> UILabel {
+	func withHidden(_ isHide: Bool) -> UILabel {
 		self.isHidden = isHide
 		return self
 	}
 	
 	@discardableResult
-	public func withCornerRadius(_ radius: CGFloat) -> UILabel {
+	func withCornerRadius(_ radius: CGFloat) -> UILabel {
 		self.layer.cornerRadius = radius
 		self.layer.masksToBounds = true
 		return self

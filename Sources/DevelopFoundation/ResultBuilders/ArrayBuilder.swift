@@ -51,7 +51,7 @@ public enum ArrayBuilder<E> {
 }
 
 public extension ArrayBuilder where E: Hashable {
-	public static func buildExpression(_ expression: Set<E>) -> [E] {
+	static func buildExpression(_ expression: Set<E>) -> [E] {
 		expression.array
 	}
 }
