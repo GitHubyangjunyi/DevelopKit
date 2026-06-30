@@ -1,5 +1,5 @@
 //
-//  ShakeView+Shake.swift
+//  UIView+Shake.swift
 //  DevelopKit
 //
 //  Created by 杨俊艺 on 2026/6/29.

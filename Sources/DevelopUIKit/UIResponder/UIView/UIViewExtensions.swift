@@ -41,7 +41,7 @@ public extension UIView {
 	}
 }
 
-// MARK: -- 使用UIColor初始化UIView
+// MARK: - 使用UIColor初始化UIView
 public extension UIView {
 	convenience init(color: UIColor?) {
 		self.init(frame: .zero)
@@ -49,8 +49,9 @@ public extension UIView {
 	}
 }
 
-// MARK: -- 设置backgroundView
+// MARK: - 设置backgroundView
 extension GD where Base: UIView {
+	
 	private typealias Associated = UIView.Associated
 	
 	/// 使用命名空间,避免和UICollectionView,UITableView的属性名冲突
@@ -64,7 +65,6 @@ extension GD where Base: UIView {
 }
 
 public extension UIView {
-	
 	enum Associated {
 		nonisolated(unsafe) static var shadowViewKey = UUID()
 		nonisolated(unsafe) static var backgroundViewKey = UUID()
@@ -265,16 +265,14 @@ public extension UIView {
 		}
 	}
 	
-	@available(iOS 11.0, *)
 	var bottomSafeAreaPadding: Double {
 		guard let superview else { return 0 }
 		return superview.bounds.height - frame.maxY - superview.safeAreaInsets.bottom
 	}
 }
 
-// MARK: -- Array
+// MARK: - Array
 public extension Array where Element: UIView {
-	
 	/// 将UIView的数组包装的StackView里
 	/// - Returns: The stack view wrapping the given view array as arranged subviews.
 	@MainActor func embedInStackView(
@@ -292,13 +290,10 @@ public extension Array where Element: UIView {
 	}
 }
 
-
 public extension UIView {
-	
 	/// 设置宽高比例 | 如果传入的比例为空则移除之前的约束
 	/// - Returns: 自己
 	@discardableResult func fix(proportion: CGSize?, priority: UILayoutPriority = .required) -> Self {
-		
 		/// 移除已经存在的约束
 		let existedConstraints = constraints.filter { constraint in
 			guard constraint.relation == .equal else { return false }
@@ -329,12 +324,13 @@ public extension UIView {
 	
 	/// 固定宽高
 	/// - Returns: 自己
-	@discardableResult func fix(width: CGFloat? = nil, height: CGFloat? = nil) -> Self {
+	@discardableResult
+	func fix(width: CGFloat? = nil, height: CGFloat? = nil) -> Self {
 		fix(widthConstraint: width?.constraint, heightConstraint: height?.constraint)
 	}
 	
-	@discardableResult func fix(widthConstraint: UILayoutConstraint? = nil, heightConstraint: UILayoutConstraint? = nil) -> Self {
-		
+	@discardableResult
+	func fix(widthConstraint: UILayoutConstraint? = nil, heightConstraint: UILayoutConstraint? = nil) -> Self {
 		func deactivateWidthConstraintsIfNeeded() {
 			let existedConstraints = constraints.filter { constraint in
 				guard constraint.relation == .equal else { return false }
@@ -387,22 +383,24 @@ public extension UIView {
 		return self
 	}
 	
-	@discardableResult func limit(widthRange: ClosedRange<CGFloat>? = nil, heightRange: ClosedRange<CGFloat>? = nil) -> Self {
+	@discardableResult
+	func limit(widthRange: ClosedRange<CGFloat>? = nil, heightRange: ClosedRange<CGFloat>? = nil) -> Self {
 		limit(minWidth: widthRange?.lowerBound,
 			  maxWidth: widthRange?.upperBound,
 			  minHeight: heightRange?.lowerBound,
 			  maxHeight: heightRange?.upperBound)
 	}
 	
-	@discardableResult func limit(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> Self {
+	@discardableResult
+	func limit(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> Self {
 		limit(minWidth: minWidth?.constraint,
 			  maxWidth: maxWidth?.constraint,
 			  minHeight: minHeight?.constraint,
 			  maxHeight: maxHeight?.constraint)
 	}
 	
-	@discardableResult func limit(minWidth: UILayoutConstraint? = nil, maxWidth: UILayoutConstraint? = nil, minHeight: UILayoutConstraint? = nil, maxHeight: UILayoutConstraint? = nil) -> Self {
-		
+	@discardableResult
+	func limit(minWidth: UILayoutConstraint? = nil, maxWidth: UILayoutConstraint? = nil, minHeight: UILayoutConstraint? = nil, maxHeight: UILayoutConstraint? = nil) -> Self {
 		func deactivateMinWidthConstraintIfNeeded() {
 			let existedConstraints = constraints.filter { constraint in
 				guard constraint.relation == .greaterThanOrEqual else { return false }
@@ -608,7 +606,6 @@ public extension UIView {
 		return shadow
 	}
 	
-	
 	/// 为视图添加圆角和阴影 | 只在frame确定的时候才能调用此方法
 	/// - Parameters:
 	///   - corners: 圆角效果施加的角
@@ -688,16 +685,15 @@ public extension UIView {
 
 // MARK: - 其他
 public extension UIView.AutoresizingMask {
-	
 	/// 自动根据初始的frame调整尺寸
 	static var autoResize: UIView.AutoresizingMask {
 		[.flexibleWidth, .flexibleHeight]
 	}
 }
 
-
 /// 隐藏键盘
-@MainActor func dismissKeyboard() {
+@MainActor
+func dismissKeyboard() {
 	/// to: 指定参数为nil, 此方法会将Action发送给当前的第一响应者, 从而达到隐藏键盘的效果
 	UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
 }
@@ -711,12 +707,12 @@ func setAssociatedObject<T>(_ object: Any, _ key: inout T, _ value: Any?, _ poli
 }
 
 public extension GD where Base: UIView {
-	
 	/// 裁剪圆角
 	/// - Parameters:
 	///   - direction: 裁剪的上下左右的边角设置
 	///   - cornerRadius: 圆弧数值
-	@MainActor func clipRectCorner(direction: UIRectCorner, cornerRadius: CGFloat) {
+	@MainActor
+	func clipRectCorner(direction: UIRectCorner, cornerRadius: CGFloat) {
 		let cornerSize = CGSize(width:cornerRadius, height:cornerRadius)
 		let maskPath = UIBezierPath(roundedRect: base.bounds, byRoundingCorners: direction, cornerRadii: cornerSize)
 		let maskLayer = CAShapeLayer()
@@ -728,7 +724,8 @@ public extension GD where Base: UIView {
 	
 	/// 移除所有子View，可选择性忽略指定tag的子View
 	/// - Parameter tag: 需要忽略的子View的tag（传nil则移除所有）
-	@MainActor func removeAllSubviews(ignore tag: Int? = nil) {
+	@MainActor
+	func removeAllSubviews(ignore tag: Int? = nil) {
 		base.subviews
 			.filter { $0.tag != tag }  // 过滤掉需要忽略的View
 			.forEach { $0.removeFromSuperview() }
@@ -742,7 +739,8 @@ public extension GD where Base: UIView {
 	///   - locations: ranage 0 - 1   count == colors.count
 	///   - statrPoint: statr
 	///   - endPoint: end
-	@MainActor func setBackgroundColors(_ frame: CGRect, at view: UIView, _ colors: [UIColor], _ locations: [NSNumber], _ statrPoint: CGPoint, _ endPoint: CGPoint){
+	@MainActor
+	func setBackgroundColors(_ frame: CGRect, at view: UIView, _ colors: [UIColor], _ locations: [NSNumber], _ statrPoint: CGPoint, _ endPoint: CGPoint){
 		let gradientLayer = CAGradientLayer()
 		gradientLayer.frame = frame
 		view.layer.addSublayer(gradientLayer)
@@ -759,7 +757,8 @@ public extension GD where Base: UIView {
 	///   - space: 虚线间距
 	///   - cornerRadius: view圆角
 	///   - color: 虚线颜色
-	@MainActor func drawBoardDottedLine(width: CGFloat,
+	@MainActor
+	func drawBoardDottedLine(width: CGFloat,
 							 length: CGFloat,
 							 space: CGFloat,
 							 cornerRadius: CGFloat,
@@ -785,8 +784,8 @@ public extension GD where Base: UIView {
 	/// 获取特定位置的颜色
 	/// - parameter at: 位置
 	/// - returns: 颜色
-	@MainActor func pickColor(at position: CGPoint) -> UIColor? {
-		
+	@MainActor
+	func pickColor(at position: CGPoint) -> UIColor? {
 		// 用来存放目标像素值
 		var pixel = [UInt8](repeatElement(0, count: 4))
 		// 颜色空间为 RGB，这决定了输出颜色的编码是 RGB 还是其他（比如 YUV）
@@ -811,7 +810,8 @@ public extension GD where Base: UIView {
 	/// 获取多个点的颜色值
 	/// - Parameter positions: 点的位置
 	/// - Returns: 颜色
-	@MainActor func blendColors(at positions: [CGPoint]) -> UIColor? {
+	@MainActor
+	func blendColors(at positions: [CGPoint]) -> UIColor? {
 		// 计算平均颜色的初始值
 		var totalRed: CGFloat = 0.0
 		var totalGreen: CGFloat = 0.0
@@ -866,7 +866,8 @@ public extension GD where Base: UIView {
 	 *
 	 *  @param radian 旋转的弧度
 	 */
-	@MainActor func rotate(by radian: CGFloat) {
+	@MainActor
+	func rotate(by radian: CGFloat) {
 		var transform = base.layer.affineTransform()
 		transform = transform.rotated(by: radian)
 		base.layer.setAffineTransform(transform)
@@ -875,7 +876,6 @@ public extension GD where Base: UIView {
 
 //MARK: -- 方便加载 nib 文件
 public extension UIView {
-	
 	class func fromNib<T: UIView>(_ bundleId: String? = nil) -> T {
 		let className: String = self.className
 		if bundleId != nil {
@@ -891,9 +891,8 @@ public extension UIView {
 }
 
 
-// MARK: -- 设置圆角、边框、阴影
+// MARK: - 设置圆角、边框、阴影
 public extension GD where Base: UIView {
-	
 	@MainActor @discardableResult
 	func setCornerRadius(_ radius: CGFloat) -> Base {
 		base.clipsToBounds = true
@@ -918,16 +917,15 @@ public extension GD where Base: UIView {
 	///   - cornerRadius: 圆角
 	///   - borderWidth: 宽度
 	///   - borderColor: 颜色
-	@MainActor func setCornerRadius(cornerRadius: CGFloat, borderWidth: CGFloat, borderColor: UIColor) {
+	@MainActor
+	func setCornerRadius(cornerRadius: CGFloat, borderWidth: CGFloat, borderColor: UIColor) {
 		setCornerRadius(cornerRadius)
 		setBorderWidth(borderWidth)
 		setBorderColor(borderColor)
 	}
 }
 
-
 public extension UIView {
-	
 	/// 将某个view 转换成图像
 	var toImage: UIImage? {
 		UIGraphicsBeginImageContextWithOptions(bounds.size, false, UIScreen.main.scale)
@@ -944,7 +942,6 @@ public extension UIView {
 }
 
 public extension UIView {
-	
 	/// 指定圆角
 	@discardableResult
 	func roundedCorner(radius: CGFloat, roundingCorners: UIRectCorner, rect: CGRect) -> CGPath? {
