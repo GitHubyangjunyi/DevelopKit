@@ -57,8 +57,10 @@ public extension UIStackView {
 	}
 	
 	func reArrange<T>(_ arrangedSubviews: T) where T: Sequence, T.Element: UIView {
+		let newViews = Array(arrangedSubviews)
+		if self.arrangedSubviews == newViews { return }
 		purgeArrangedSubviews()
-		arrange(arrangedSubviews: arrangedSubviews)
+		arrange(arrangedSubviews: newViews)
 	}
 	
 	func arrange<T>(arrangedSubviews: T) where T: Sequence, T.Element: UIView {
