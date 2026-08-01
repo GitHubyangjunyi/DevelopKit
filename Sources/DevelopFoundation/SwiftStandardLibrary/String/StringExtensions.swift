@@ -240,14 +240,14 @@ public extension ExpressibleByStringLiteral {
 	/// - Parameter find: 子串
 	/// - Returns: Bool
 	func contains(_ find: String) -> Bool {
-		return (self as! String).range(of: find) != nil
+		return (self as? String)?.range(of: find) != nil
 	}
 	
 	///  判断是否包含某个子串 -- 忽略大小写
 	/// - Parameter find: 子串
 	/// - Returns: Bool
 	func containsIgnoringCase(_ find: String) -> Bool {
-		return (self as! String).range(of: find, options: .caseInsensitive) != nil
+		return (self as? String)?.range(of: find, options: .caseInsensitive) != nil
 	}
 	
 	/// 将16进制字符串转为Int
