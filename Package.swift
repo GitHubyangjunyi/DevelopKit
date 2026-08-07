@@ -18,8 +18,8 @@ let package = Package(
     ],
 	dependencies: [
 		.package(url: "https://github.com/devxoul/Then", branch: "main"),
-		.package(url: "https://github.com/ReactiveX/RxSwift", exact: "6.9.1"),
-		.package(url: "https://github.com/SnapKit/SnapKit", exact: "5.7.1"),
+		.package(url: "https://github.com/ReactiveX/RxSwift", exact: "6.10.2"),
+		.package(url: "https://github.com/SnapKit/SnapKit", branch: "develop"),
 		.package(url: "https://github.com/nicklockwood/SwiftFormat", branch: "main"),
 	],
     targets: [
