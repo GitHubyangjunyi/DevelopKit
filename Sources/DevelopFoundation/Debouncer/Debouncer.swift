@@ -7,10 +7,11 @@
 
 import Foundation
 
-public class Debouncer {
-	private var workItem: DispatchWorkItem?
-	private let queue: DispatchQueue
+public class Debouncer: @unchecked Sendable {
+	
 	private let delay: TimeInterval
+	private let queue: DispatchQueue
+	private var workItem: DispatchWorkItem?
 	
 	/// 初始化防抖器
 	/// - Parameters:

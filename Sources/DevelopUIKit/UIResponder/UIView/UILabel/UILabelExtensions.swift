@@ -8,6 +8,19 @@
 import UIKit
 import DevelopFoundation
 
+// MARK: - UILabel快速创建方法
+public extension UILabel {
+	
+	convenience init(text: String? = nil, textColor: UIColor? = nil, font: UIFont = UIFont.init(name: "PingFangSC-Regular", size: 12)!, alignment: NSTextAlignment = .left, numberOfLines: Int = 0) {
+		self.init(frame: .zero)
+		self.text = text
+		self.font = font
+		self.textAlignment = alignment
+		self.numberOfLines = numberOfLines
+		self.textColor = textColor ?? .darkText
+	}
+}
+
 extension GD where Base: UILabel {
 	/// 设置Label的行间距和字间距
 	///
