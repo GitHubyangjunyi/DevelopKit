@@ -1,4 +1,4 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.4
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -19,6 +19,7 @@ let package = Package(
 	dependencies: [
 		.package(url: "https://github.com/devxoul/Then", branch: "main"),
 		.package(url: "https://github.com/ReactiveX/RxSwift", exact: "6.10.2"),
+		// .package(url: "https://github.com/RxSwiftCommunity/NSObject-Rx", branch: "master"),
 		.package(url: "https://github.com/SnapKit/SnapKit", branch: "develop"),
 		.package(url: "https://github.com/nicklockwood/SwiftFormat", branch: "main"),
 	],
@@ -35,6 +36,7 @@ let package = Package(
 		.target(name: "DevelopRx",
 				dependencies: [
 					.target(name: "DevelopFoundation"),
+					// .product(name: "NSObject-Rx", package: "NSObject-Rx"),
 					.product(name: "RxCocoa", package: "RxSwift"),
 					.product(name: "RxSwift", package: "RxSwift"),
 				]),

@@ -9,7 +9,7 @@ import Foundation
 import RxSwift
 import DevelopFoundation
 
-// MARK: -- 过滤
+// MARK: - 过滤
 public extension ObservableType where Element: Sequence {
 	/// 过滤序列中的元素
 	func filter(_ predicate: @escaping (Element.Element) -> Bool) -> Observable<[Element.Element]> {
@@ -41,8 +41,7 @@ public extension ObservableType where Element: Sequence {
 	}
 }
 
-
-// MARK: -- 排序
+// MARK: - 排序
 public extension ObservableType where Element: Sequence {
 	/// 对序列进行排序映射
 	func mapSorted(by areInIncreasingOrder: @escaping (Element.Element, Element.Element) -> Bool) -> Observable<[Element.Element]> {
@@ -63,7 +62,7 @@ public extension ObservableType where Element: Sequence {
 	}
 }
 
-// MARK: -- 过滤
+// MARK: - 过滤
 public extension ObservableType where Element: OptionalType {
 	/// 过滤掉 nil 值
 	func filterNil() -> Observable<Element.Wrapped> {
