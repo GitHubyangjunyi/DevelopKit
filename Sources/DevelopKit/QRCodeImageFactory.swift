@@ -48,64 +48,6 @@ public struct QRCodeImageFactory {
 		return resultImg
 	}
 	
-	/// 调整二维码清晰度，添加水印图片
-	/// - Parameters:
-	///   - image: 模糊的二维码图片
-	///   - size: 二维码的宽高
-	///   - logoSize: 水印图片的大小
-	///   - waterImg: 水印图片
-	/// - Returns: 添加水印图片后，清晰的二维码图片
-	@MainActor public static func getHDImgWithCIImage(with image: CIImage, size: CGSize, logoSize: CGSize?, waterImg: UIImage) -> UIImage? {
-		let extent = image.extent.integral
-		let scale = min(size.width / extent.width, size.height / extent.height)
-		// 1.创建bitmap
-		let width = extent.width * scale
-		let height = extent.height * scale
-		
-		// 创建基于GPU的CIContext对象,性能和效果更好
-		let context = CIContext(options: nil)
-		// 创建CoreGraphics image
-		guard let bitmapImage = context.createCGImage(image, from: extent) else { return nil }
-		
-		// 创建一个DeviceGray颜色空间
-		let cs = CGColorSpaceCreateDeviceGray()
-		// CGBitmapContextCreate(void * _Nullable data, size_t width, size_t height, size_t bitsPerComponent, size_t bytesPerRow, CGColorSpaceRef  _Nullable space, uint32_t bitmapInfo)
-		// width：图片宽度像素
-		// height：图片高度像素
-		// bitsPerComponent：每个颜色的比特值，例如在rgba-32模式下为8
-		// bitmapInfo：指定的位图应该包含一个alpha通道
-		let bitmapRef = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.none.rawValue) //图形上下文，画布
-		bitmapRef?.interpolationQuality = CGInterpolationQuality.none //写入质量
-		bitmapRef?.scaleBy(x: scale, y: scale) //调整“画布”的缩放
-		bitmapRef?.draw(bitmapImage, in: extent) //绘制图片
-		
-		// 2.保存bitmap到图片
-		guard let scaledImage = bitmapRef?.makeImage() else { return nil }
-		
-		// 清晰的二维码图片
-		let outputImage = UIImage(cgImage: scaledImage)
-		// 防止size：(0, 0)崩溃
-		var drawSize = outputImage.size
-		if drawSize.width <= 0 || drawSize.height <= 0 {
-			drawSize = CGSize(width: 1, height: 1)
-		}
-		// 给二维码加 logo 图
-		UIGraphicsBeginImageContextWithOptions(drawSize, false, UIScreen.main.scale)
-		outputImage.draw(in: CGRect(x: 0, y: 0, width: size.width, height: size.height))
-		/*
-		 把水印图片画到生成的二维码图片上，注意尺寸不要太大（根据上面生成二维码设置的纠错程度设置），否则有可能造成扫不出来
-		 */
-		let waterImgW = logoSize?.width ?? waterImg.size.width
-		let waterImgH = logoSize?.height ?? waterImg.size.height
-		let waterImgX = (size.width - waterImgW) * 0.5
-		let waterImgY = (size.height - waterImgH) * 0.5
-		waterImg.draw(in: CGRect(x: waterImgX, y: waterImgY, width: waterImgW, height: waterImgH))
-		let newPic = UIGraphicsGetImageFromCurrentImageContext()
-		UIGraphicsEndImageContext()
-		
-		return newPic
-	}
-	
 	/// 生成二维码
 	/// - Parameters:
 	///   - content: 二维码内容

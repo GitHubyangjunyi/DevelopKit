@@ -53,11 +53,4 @@ public extension GD where Base: UIImage {
 		UIGraphicsEndImageContext()
 		return output
 	}
-	
-	// MARK: 1.2、设置圆形图片
-	/// 设置圆形图片
-	/// - Returns: 圆形图片
-	@MainActor func isCircleImage() -> UIImage? {
-		return isRoundCorner(radius: (self.base.size.width < self.base.size.height ? self.base.size.width : self.base.size.height) / 2.0, byRoundingCorners: .allCorners, imageSize: self.base.size)
-	}
 }

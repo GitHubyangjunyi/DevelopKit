@@ -9,31 +9,9 @@ import UIKit
 import ImageIO
 import CoreMedia
 
-public extension UIImageView {
-	
-	func loadGif(name: String) {
-		DispatchQueue.global().async {
-			let image = UIImage.gif(name: name)
-			DispatchQueue.main.async {
-				self.image = image
-			}
-		}
-	}
-	
-	func loadGif(asset: String) {
-		DispatchQueue.global().async {
-			let image = UIImage.gif(asset: asset)
-			DispatchQueue.main.async {
-				self.image = image
-			}
-		}
-	}
-}
-
 public extension UIImage {
 	
 	class func gif(data: Data) -> UIImage? {
-		// Create source from data
 		guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
 			return nil
 		}
@@ -41,13 +19,11 @@ public extension UIImage {
 	}
 	
 	class func gif(url: String) -> UIImage? {
-		// Validate URL
 		guard let bundleURL = URL(string: url) else {
 			print("SwiftGif: This image named \"\(url)\" does not exist")
 			return nil
 		}
 		
-		// Validate data
 		guard let imageData = try? Data(contentsOf: bundleURL) else {
 			print("SwiftGif: Cannot turn image named \"\(url)\" into NSData")
 			return nil
@@ -63,7 +39,6 @@ public extension UIImage {
 			return nil
 		}
 		
-		// Validate data
 		guard let imageData = try? Data(contentsOf: bundleURL) else {
 			print("SwiftGif: Cannot turn image named \"\(name)\" into NSData")
 			return nil
@@ -72,7 +47,6 @@ public extension UIImage {
 	}
 	
 	class func gif(asset: String) -> UIImage? {
-		// Create source from assets catalog
 		guard let dataAsset = NSDataAsset(name: asset) else {
 			return nil
 		}
@@ -81,7 +55,6 @@ public extension UIImage {
 	
 	internal class func delayForImageAtIndex(_ index: Int, source: CGImageSource!) -> Double {
 		var delay = 0.1
-		// Get dictionaries
 		let cfProperties = CGImageSourceCopyPropertiesAtIndex(source, index, nil)
 		let gifPropertiesPointer = UnsafeMutablePointer<UnsafeRawPointer?>.allocate(capacity: 0)
 		defer {
@@ -94,7 +67,6 @@ public extension UIImage {
 		
 		let gifProperties: CFDictionary = unsafeBitCast(gifPropertiesPointer.pointee, to: CFDictionary.self)
 		
-		// Get delay time
 		var delayObject: AnyObject = unsafeBitCast(
 			CFDictionaryGetValue(gifProperties,
 								 Unmanaged.passUnretained(kCGImagePropertyGIFUnclampedDelayTime).toOpaque()),
@@ -109,14 +81,12 @@ public extension UIImage {
 		} else {
 			delay = 0.1 // Make sure they're not too fast
 		}
-		
 		return delay
 	}
 	
 	internal class func gcdForPair(_ lhs: Int?, _ rhs: Int?) -> Int {
 		var lhs = lhs
 		var rhs = rhs
-		// Check if one of them is nil
 		if rhs == nil || lhs == nil {
 			if rhs != nil {
 				return rhs!
@@ -167,9 +137,7 @@ public extension UIImage {
 		var images = [CGImage]()
 		var delays = [Int]()
 		
-		// Fill arrays
 		for index in 0..<count {
-			// Add image
 			if let image = CGImageSourceCreateImageAtIndex(source, index, nil) {
 				images.append(image)
 			}

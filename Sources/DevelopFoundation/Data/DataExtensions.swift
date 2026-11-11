@@ -8,15 +8,6 @@
 import Foundation
 
 public extension Data {
-	/// 编码
-	var encodeToData: Data? {
-		return base64EncodedData()
-	}
-	
-	/// 解码成 Data
-	var decodeToDada: Data? {
-		return Data(base64Encoded: self)
-	}
 	
 	/// 转成bytes
 	var bytes: [UInt8] {

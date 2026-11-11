@@ -118,11 +118,6 @@ public extension UIColor {
 			)
 		}
 	}
-	
-	/// 随机色
-	static var randomColor: UIColor {
-		return UIColor(r: CGFloat(arc4random()%256), g: CGFloat(arc4random()%256), b: CGFloat(arc4random()%256), alpha: 1.0)
-	}
 }
 
 public extension UIColor {
@@ -225,16 +220,6 @@ private extension UIColor {
 		Scanner(string: gHex).scanHexInt64(&g)
 		Scanner(string: bHex).scanHexInt64(&b)
 		return (r: CGFloat(r), g: CGFloat(g), b: CGFloat(b))
-	}
-	
-	/// 根据 十六进制值 颜色获取 RGB， 如：0x3CB371 -> 60,179,113
-	/// - Parameter hexInt: 十六进制值，如：0x3CB37
-	/// - Returns: 返回 RGB
-	static func hexIntToColorRGB(hexInt: Int) -> (r: CGFloat, g: CGFloat, b: CGFloat) {
-		let red: CGFloat = CGFloat(hexInt >> 16)
-		let green: CGFloat = CGFloat((hexInt & 0xFF00) >> 8)
-		let blue: CGFloat = CGFloat(hexInt & 0xFF)
-		return (red, green, blue)
 	}
 }
 

@@ -40,12 +40,6 @@ public extension UITableViewCell {
 		tableView.register(self, forCellReuseIdentifier: className)
 	}
 	
-	/// xib注册cell
-	/// - Parameter tableView: tableView
-	static func registerXibTo(_ tableView: UITableView) {
-		tableView.register(UINib(nibName: "\(Self.self)", bundle: nil), forCellReuseIdentifier: className)
-	}
-	
 	static func dequeueReusableCell(from tableView: UITableView, indexPath: IndexPath) -> Self {
 		tableView.dequeueReusableCell(withIdentifier: className, for: indexPath) as! Self
 	}

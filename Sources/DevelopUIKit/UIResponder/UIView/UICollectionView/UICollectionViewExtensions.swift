@@ -40,12 +40,6 @@ public extension UICollectionViewCell {
 		collectionView.register(self, forCellWithReuseIdentifier: className)
 	}
 	
-	/// xib注册cell
-	/// - Parameter collectionView: collectionView description
-	static func registerXibTo(_  collectionView: UICollectionView) {
-		collectionView.register(UINib(nibName: "\(Self.self)", bundle: nil), forCellWithReuseIdentifier: className)
-	}
-	
 	static func dequeueReusableCell(from collectionView: UICollectionView, indexPath: IndexPath) -> Self {
 		collectionView.dequeueReusableCell(withReuseIdentifier: className, for: indexPath) as! Self
 	}

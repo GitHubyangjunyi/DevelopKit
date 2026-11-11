@@ -123,8 +123,6 @@ fileprivate extension String {
 fileprivate enum StringMemType : UInt8 {
 	/// TEXT段（常量区）
 	case text = 0xd0
-	/// taggerPointer
-	case tagPtr = 0xe0
 	/// 堆空间
 	case heap = 0xf0
 	/// 未知

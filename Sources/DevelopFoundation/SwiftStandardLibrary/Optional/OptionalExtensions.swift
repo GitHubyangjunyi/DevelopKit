@@ -24,11 +24,6 @@ public extension Optional {
 		}
 	}
 	
-	/// 转换为Any类型
-	var asAny: Any {
-		self as Any
-	}
-	
 	/// 过滤指定条件
 	/// - Parameter predicate: 过滤条件
 	/// - Returns: 满足指定条件的结果

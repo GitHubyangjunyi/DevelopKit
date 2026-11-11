@@ -83,15 +83,6 @@ public extension Sequence where Element: Sequence {
 }
 
 public extension Sequence where Element: Hashable {
-	/// 移除重复项(保持原有的元素顺序)
-	var duplicatesRemoved: [Element] {
-		/// 创建临时的Element集合
-		var seen: Set<Element> = []
-		/// 利用Set类型的insert方法返回的tuple: (inserted: Bool, memberAfterInsert: Element)进行过滤
-		/// inserted为true, 则表示插入成功(没有重复)否则插入失败
-		return filter { seen.insert($0).inserted }
-	}
-	
 	var set: Set<Element> {
 		Set(self)
 	}

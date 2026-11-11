@@ -23,16 +23,6 @@ public extension BinaryFloatingPoint {
 		}
 	}
 	
-	/// 向上取整的计算属性
-	var ceiling: Self {
-		return ceil(self)
-	}
-	
-	/// 向上取整并转换为 Int 类型
-	var ceilingInt: Int {
-		return Int(ceil(self))
-	}
-	
 	/// 返回当前值的一半
 	/// - Returns: 与原类型相同的浮点数
 	var half: Self {
@@ -60,26 +50,8 @@ public extension BinaryFloatingPoint {
 		return Float(self.rounded())
 	}
 	
-	var division100: CGFloat {
-		return CGFloat(self/100.0)
-	}
-	
 	/// 返回当前值的绝对值
 	var abs: CGFloat {
 		return CGFloat(Swift.abs(self))
-	}
-	
-	/// 将浮点数截取到指定小数位数（不进行四舍五入）
-	/// - Parameter decimals: 要保留的小数位数
-	/// - Returns: 格式化后的字符串
-	func truncatedString(decimals: Int = 1) -> String {
-		guard decimals >= 0 else { return "\(self)" }
-		let multiplier = pow(10, Float(decimals))
-		let truncated = Float(Int(Float(self) * multiplier)) / multiplier
-		// 如果结果是整数，添加 .0
-		if truncated.truncatingRemainder(dividingBy: 1) == 0 {
-			return String(format: "%.\(decimals)f", truncated)
-		}
-		return "\(truncated)"
 	}
 }

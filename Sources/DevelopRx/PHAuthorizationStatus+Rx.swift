@@ -22,11 +22,6 @@ public extension AVAuthorizationStatus {
 		}
 	}
 	
-	/// 当前相机状态,不请求权限
-	static var currentVideoStatus: Infallible<AVAuthorizationStatus> {
-		currentStatusFor(.video).asInfallible(onErrorJustReturn: .denied)
-	}
-	
 	/// 查询当前相机权限,如果为第一次请求则请求权限
 	static var checkVideoStatus: Infallible<AVAuthorizationStatus> {
 		requestAccess(for: .video).asInfallible(onErrorJustReturn: .denied)

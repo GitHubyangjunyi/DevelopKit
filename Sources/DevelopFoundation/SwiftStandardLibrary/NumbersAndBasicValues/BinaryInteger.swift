@@ -14,10 +14,6 @@ public extension BinaryInteger {
 		self == 0
 	}
 	
-	var isNegative: Bool {
-		self < 0
-	}
-	
 	var isPositive: Bool {
 		self > 0
 	}
@@ -47,11 +43,6 @@ public extension BinaryInteger {
 	
 	var toABS: Int {
 		return abs(Int(self))
-	}
-	
-	/// 返回当前值减1后的结果（最小为0）
-	var decrementedByOne: Int {
-		return Int(max(self - 1, 0))
 	}
 	
 	/// 返回当前值加1后的结果
@@ -87,10 +78,6 @@ public extension BinaryInteger {
 	
 	var uint8: UInt8 {
 		UInt8(self)
-	}
-	
-	var int16: Int16 {
-		Int16(self)
 	}
 	
 	var uint16: UInt16 {

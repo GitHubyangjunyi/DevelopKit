@@ -71,65 +71,12 @@ public extension UIView {
 		nonisolated(unsafe) static var mournFilterViewKey = UUID()
 	}
 	
-	/// 根据中心点计算目标Frame
-	/// - Parameters:
-	///   - targetCenter: 目标中心点
-	///   - size: 目标Size | 如果为空则使用frame.size
-	/// - Returns: 目标Frame
-	func targetFrame(targetCenter: CGPoint, size: CGSize? = nil) -> CGRect {
-		let targetSize = size ?? frame.size
-		let targetWidth = targetSize.width
-		let targetHeight = targetSize.height
-		let x = targetCenter.x - targetWidth/2.0
-		let y = targetCenter.y - targetHeight/2.0
-		return CGRect(x: x, y: y, width: targetWidth, height: targetHeight)
-	}
-	
-	/// 清空所有的约束
-	func removeAllConstraints() {
-		removeConstraints(constraints)
-	}
-	
 	/// 翻转
 	/// - Parameter degree: 翻转读数: 一周为360°
 	func rotate(_ degree: Int) {
 		let angle = (CGFloat.pi / 180.0) * degree.cgFloat
 		transform = CGAffineTransform(rotationAngle: angle)
 	}
-	
-	/// 计算自动布局下的尺寸
-	/// - Parameters:
-	///   - maxSize: 限制最大尺寸
-	///   - stretchAxis: 拉伸的轴向
-	/// - Returns: 需要的最小尺寸
-	func preferredSize(maxSize: CGSize? = nil, stretchAxis: NSLayoutConstraint.Axis = .vertical) -> CGSize {
-		var systemLayoutSize = systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-		if let maxSize {
-			switch stretchAxis {
-			case .horizontal:
-				if systemLayoutSize.height > maxSize.height {
-					systemLayoutSize = systemLayoutSizeFitting(maxSize, withHorizontalFittingPriority: .fittingSizeLevel, verticalFittingPriority: .required)
-				}
-			case .vertical:
-				if systemLayoutSize.width > maxSize.width {
-					systemLayoutSize = systemLayoutSizeFitting(maxSize, withHorizontalFittingPriority: .required, verticalFittingPriority: .fittingSizeLevel)
-				}
-			@unknown default:
-				break
-			}
-		}
-		return systemLayoutSize
-	}
-	
-	func relativeFrameTo(_ target: UIView) -> CGRect? {
-		superview?.convert(frame, to: target)
-	}
-	
-	func tagged(_ tag: Int) -> Self {
-		self.tag = tag
-		return self
-	}
-	
 	/// 添加背景色
 	/// - Parameter backgroundColor: 背景颜色
 	func add(backgroundColor: UIColor) {
@@ -187,106 +134,6 @@ public extension UIView {
 		backgroundView.autoresizingMask = .autoResize
 		insertSubview(backgroundView, at: 0)
 		gd.backgroundView = backgroundView
-	}
-	
-	func snapshotScreen(scrollView: UIScrollView) -> UIImage?{
-		if UIScreen.main.responds(to: #selector(getter: UIScreen.scale)) {
-			UIGraphicsBeginImageContextWithOptions(scrollView.contentSize, false, UIScreen.main.scale)
-		} else {
-			UIGraphicsBeginImageContext(scrollView.contentSize)
-		}
-		
-		let savedContentOffset = scrollView.contentOffset
-		let savedFrame = scrollView.frame
-		let contentSize = scrollView.contentSize
-		let oldBounds = scrollView.layer.bounds
-		
-		scrollView.layer.bounds = CGRect(x: oldBounds.origin.x, y: oldBounds.origin.y, width: contentSize.width, height: contentSize.height)
-		//偏移量归零
-		scrollView.contentOffset = CGPoint.zero
-		//frame变为contentSize
-		scrollView.frame = CGRect(x: 0, y: 0, width: scrollView.contentSize.width, height: scrollView.contentSize.height)
-		
-		//截图
-		if let context = UIGraphicsGetCurrentContext() {
-			scrollView.layer.render(in: context)
-		}
-		scrollView.layer.bounds = oldBounds
-		let image = UIGraphicsGetImageFromCurrentImageContext()
-		UIGraphicsEndImageContext()
-		//还原frame 和 偏移量
-		scrollView.contentOffset = savedContentOffset
-		scrollView.frame = savedFrame
-		return image
-	}
-	
-	private func getTableViewScreenshot(tableView: UITableView,whereView: UIView) -> UIImage? {
-		// 创建一个scrollView
-		let scrollView = UIScrollView()
-		// 设置颜色
-		scrollView.backgroundColor = UIColor.white
-		// 设置位置
-		scrollView.frame = whereView.bounds
-		// 设置滚动位置
-		scrollView.contentSize = CGSize(width: UIScreen.main.bounds.width, height: tableView.contentSize.height)
-		// 将tableView加载到视图中
-		scrollView.addSubview(tableView)
-		// 设置位置
-		let constraints = [
-			tableView.topAnchor.constraint(equalTo: scrollView.topAnchor),
-			tableView.leftAnchor.constraint(equalTo: scrollView.leftAnchor),
-			tableView.rightAnchor.constraint(equalTo: scrollView.rightAnchor),
-			tableView.widthAnchor.constraint(equalToConstant: UIScreen.main.bounds.width),
-			tableView.heightAnchor.constraint(equalToConstant: tableView.contentSize.height)
-		]
-		NSLayoutConstraint.activate(constraints)
-		/// 添加到指定视图
-		whereView.addSubview(scrollView)
-		/// 截图
-		let image = snapshotScreen(scrollView: scrollView)
-		/// 移除scrollView
-		scrollView.removeFromSuperview()
-		return image
-	}
-	
-	var snapshotImage: UIImage? {
-		switch self {
-		case let unwrapped where unwrapped is UITableView:
-			let tableView = unwrapped as! UITableView
-			return getTableViewScreenshot(tableView: tableView, whereView: superview!)
-		default:
-			// 参数①：截屏区域  参数②：是否透明  参数③：清晰度
-			UIGraphicsBeginImageContextWithOptions(frame.size, true, UIScreen.main.scale)
-			layer.render(in: UIGraphicsGetCurrentContext()!)
-			let image = UIGraphicsGetImageFromCurrentImageContext()
-			
-			UIGraphicsEndImageContext()
-			return image
-		}
-	}
-	
-	var bottomSafeAreaPadding: Double {
-		guard let superview else { return 0 }
-		return superview.bounds.height - frame.maxY - superview.safeAreaInsets.bottom
-	}
-}
-
-// MARK: - Array
-public extension Array where Element: UIView {
-	/// 将UIView的数组包装的StackView里
-	/// - Returns: The stack view wrapping the given view array as arranged subviews.
-	@MainActor func embedInStackView(
-		axis: NSLayoutConstraint.Axis = .vertical,
-		distribution: UIStackView.Distribution = .fill,
-		alignment: UIStackView.Alignment = .leading,
-		spacing: CGFloat = 0)
-	-> UIStackView {
-		let stackView = UIStackView(arrangedSubviews: self)
-		stackView.axis = axis
-		stackView.distribution = distribution
-		stackView.alignment = alignment
-		stackView.spacing = spacing
-		return stackView
 	}
 }
 
@@ -497,27 +344,6 @@ public extension UIView {
 		}
 	}
 	
-	/// 自适应Size | 内部子控件Autolayout
-	/// 注意: 在设置UITableView.headerView属性的时候,内部控件的约束优先级最好都配置成非.required
-	/// 否则可能报Unable to simultaneously satisfy constraints.警告
-	/// 如果headerView继承自普通的UIView,调用此方法之前要保证提前设置好宽度约束等于TableView的宽度,否则会得到错误的布局
-	/// 或者调用layoutIfNeeded然后重新赋值UITableView.headerView
-	///
-	/// 故,最好使用UITableViewHeaderFooterView的子类来设置UITableView的headerView属性,因为其自身就带有宽度等于父视图的约束
-	/// 可以省去再次配置宽度约束的步骤
-	func fitSizeIfNeeded() {
-		let systemLayoutSize = systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-		let height = systemLayoutSize.height
-		let width = systemLayoutSize.width
-		// Comparison necessary to avoid infinite loop
-		if height != bounds.height {
-			bounds.size.height = height
-		}
-		if width != bounds.width {
-			bounds.size.width = width
-		}
-	}
-	
 	func superview(where predicate: (UIView) -> Bool) -> UIView? {
 		superview(UIView.self, where: predicate)
 	}
@@ -552,38 +378,6 @@ public extension UIView {
 			return validSuperview.superview(SuperView.self)
 		}
 		return matchedSuperview
-	}
-	
-	/// 硬化 | 不可拉伸 | 不可压缩
-	/// - Parameters:
-	///   - axis: 设置轴线 | 默认为空(两轴同时硬化)
-	///   - intensity: 硬化强度
-	/// - Returns: 控件本身
-	/// - Tips: 谨慎使用这个方法: 调用这四个方法之后, 会导致UIButtonPlus分类中重写的intrinsicContentSize返回的size失效
-	@discardableResult
-	func harden(axis: NSLayoutConstraint.Axis? = nil, intensity: UILayoutPriority = .required) -> Self {
-		func hardenVertical() {
-			setContentCompressionResistancePriority(intensity, for: .vertical)
-			setContentHuggingPriority(intensity, for: .vertical)
-		}
-		func hardenHorizontal() {
-			setContentCompressionResistancePriority(intensity, for: .horizontal)
-			setContentHuggingPriority(intensity, for: .horizontal)
-		}
-		guard let axis = axis else {
-			hardenVertical()
-			hardenHorizontal()
-			return self
-		}
-		switch axis {
-		case .horizontal:
-			hardenHorizontal()
-		case .vertical:
-			hardenVertical()
-		@unknown default:
-			break
-		}
-		return self
 	}
 	
 	// MARK: - 圆角 + 阴影
@@ -707,21 +501,6 @@ func setAssociatedObject<T>(_ object: Any, _ key: inout T, _ value: Any?, _ poli
 }
 
 public extension GD where Base: UIView {
-	/// 裁剪圆角
-	/// - Parameters:
-	///   - direction: 裁剪的上下左右的边角设置
-	///   - cornerRadius: 圆弧数值
-	@MainActor
-	func clipRectCorner(direction: UIRectCorner, cornerRadius: CGFloat) {
-		let cornerSize = CGSize(width:cornerRadius, height:cornerRadius)
-		let maskPath = UIBezierPath(roundedRect: base.bounds, byRoundingCorners: direction, cornerRadii: cornerSize)
-		let maskLayer = CAShapeLayer()
-		maskLayer.frame = base.bounds
-		maskLayer.path = maskPath.cgPath
-		base.layer.addSublayer(maskLayer)
-		base.layer.mask = maskLayer
-	}
-	
 	/// 移除所有子View，可选择性忽略指定tag的子View
 	/// - Parameter tag: 需要忽略的子View的tag（传nil则移除所有）
 	@MainActor
@@ -729,56 +508,6 @@ public extension GD where Base: UIView {
 		base.subviews
 			.filter { $0.tag != tag }  // 过滤掉需要忽略的View
 			.forEach { $0.removeFromSuperview() }
-	}
-	
-	/// 添加渐变色
-	/// - Parameters:
-	///   - frame: color layer of frame
-	///   - view: add color layer to superView
-	///   - colors: array colors
-	///   - locations: ranage 0 - 1   count == colors.count
-	///   - statrPoint: statr
-	///   - endPoint: end
-	@MainActor
-	func setBackgroundColors(_ frame: CGRect, at view: UIView, _ colors: [UIColor], _ locations: [NSNumber], _ statrPoint: CGPoint, _ endPoint: CGPoint){
-		let gradientLayer = CAGradientLayer()
-		gradientLayer.frame = frame
-		view.layer.addSublayer(gradientLayer)
-		gradientLayer.colors = colors
-		gradientLayer.locations = locations
-		gradientLayer.startPoint = statrPoint
-		gradientLayer.endPoint = endPoint
-	}
-	
-	/// 添加虚线边框
-	/// - Parameters:
-	///   - width: 虚线的宽度
-	///   - length: 虚线长度
-	///   - space: 虚线间距
-	///   - cornerRadius: view圆角
-	///   - color: 虚线颜色
-	@MainActor
-	func drawBoardDottedLine(width: CGFloat,
-							 length: CGFloat,
-							 space: CGFloat,
-							 cornerRadius: CGFloat,
-							 color: UIColor){
-		base.layer.cornerRadius = cornerRadius
-		let borderLayer =  CAShapeLayer()
-		borderLayer.bounds = base.bounds
-		
-		borderLayer.position = CGPoint(x: base.bounds.midX, y: base.bounds.midY);
-		borderLayer.path = UIBezierPath(roundedRect: borderLayer.bounds, cornerRadius: cornerRadius).cgPath
-		borderLayer.lineWidth = width / UIScreen.main.scale
-		
-		//虚线边框---小边框的长度
-		borderLayer.lineDashPattern = [length,space]  as [NSNumber]? //前边是虚线的长度，后边是虚线之间空隙的长度
-		borderLayer.lineDashPhase = 0.1
-		//实线边框
-		
-		borderLayer.fillColor = UIColor.clear.cgColor
-		borderLayer.strokeColor = color.cgColor
-		base.layer.addSublayer(borderLayer)
 	}
 	
 	/// 获取特定位置的颜色
@@ -804,61 +533,6 @@ public extension GD where Base: UIView {
 					   green: CGFloat(pixel[1]) / 255.0,
 					   blue: CGFloat(pixel[2]) / 255.0,
 					   alpha: CGFloat(pixel[3]) / 255.0)
-	}
-	
-	
-	/// 获取多个点的颜色值
-	/// - Parameter positions: 点的位置
-	/// - Returns: 颜色
-	@MainActor
-	func blendColors(at positions: [CGPoint]) -> UIColor? {
-		// 计算平均颜色的初始值
-		var totalRed: CGFloat = 0.0
-		var totalGreen: CGFloat = 0.0
-		var totalBlue: CGFloat = 0.0
-		
-		// 颜色空间为 RGB，这决定了输出颜色的编码是 RGB 还是其他（比如 YUV）
-		let colorSpace = CGColorSpaceCreateDeviceRGB()
-		// 设置位图颜色分布为 RGBA
-		let bitmapInfo = CGImageAlphaInfo.premultipliedLast.rawValue
-		
-		var removeCount: Int = 0
-		// 遍历每个位置
-		for position in positions {
-			// 用于存放当前位置的像素值
-			var pixel = [UInt8](repeatElement(0, count: 4))
-			
-			guard let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: colorSpace, bitmapInfo: bitmapInfo) else {
-				return nil
-			}
-			
-			// 设置 context 原点偏移为当前位置的坐标
-			context.translateBy(x: -position.x, y: -position.y)
-			
-			// 将图像渲染到 context 中
-			base.layer.render(in: context)
-			
-			// 将当前位置的像素值累加到总值上
-			if pixel[0] != 0 && pixel[1] != 0 && pixel[2] != 0 {
-				totalRed += CGFloat(pixel[0])
-				totalGreen += CGFloat(pixel[1])
-				totalBlue += CGFloat(pixel[2])
-			} else {
-				removeCount += 1
-			}
-		}
-		
-		// 计算平均颜色的分量值
-		let count = CGFloat(positions.count - removeCount)
-		let averageRed = totalRed / count
-		let averageGreen = totalGreen / count
-		let averageBlue = totalBlue / count
-		
-		// 创建并返回新的颜色
-		return UIColor(red: averageRed / 255.0,
-					   green: averageGreen / 255.0,
-					   blue: averageBlue / 255.0,
-					   alpha: 1.0)
 	}
 	
 	/**
@@ -934,11 +608,6 @@ public extension UIView {
 		UIGraphicsEndImageContext()
 		return image
 	}
-	
-	var convertFrameToSuperview: CGRect {
-		guard let superview else { return .zero }
-		return convert(bounds, to: superview)
-	}
 }
 
 public extension UIView {
@@ -1008,23 +677,6 @@ public extension UIView {
 		maskLayer.frame = self.bounds
 		maskLayer.path = maskPath.cgPath
 		self.layer.mask = maskLayer
-	}
-	
-	func addCornerAndBorder(corners: UIRectCorner, radius: CGFloat, borderColor: UIColor, borderWidth: CGFloat) {
-		let maskPath = UIBezierPath(roundedRect: self.bounds, byRoundingCorners: corners, cornerRadii: CGSize(width: radius, height: radius))
-		
-		let maskLayer = CAShapeLayer()
-		maskLayer.frame = self.bounds
-		maskLayer.path = maskPath.cgPath
-		self.layer.mask = maskLayer
-		
-		let borderLayer = CAShapeLayer()
-		borderLayer.path = maskPath.cgPath
-		borderLayer.fillColor = UIColor.clear.cgColor
-		borderLayer.strokeColor = borderColor.cgColor
-		borderLayer.lineWidth = borderWidth
-		borderLayer.frame = self.bounds
-		self.layer.addSublayer(borderLayer)
 	}
 }
 

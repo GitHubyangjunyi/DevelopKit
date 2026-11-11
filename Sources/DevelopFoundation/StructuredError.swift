@@ -11,8 +11,6 @@ import Foundation
 public protocol StructuredError: Error {
 	/// 详细的调试信息，包含技术细节 | 用于开发和调试
 	var debugMessage: String { get }
-	/// 用于UI显示的用户友好信息 | 终端用户看到的界面提示
-	var userMessage: String { get }
 	/// 底层错误链
 	var underlyingErrors: [Error] { get }
 	

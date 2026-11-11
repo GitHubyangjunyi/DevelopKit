@@ -37,18 +37,6 @@ extension GD where Base: UILabel {
 		base.attributedText = attributedString
 		base.sizeToFit()
 	}
-	
-	/// 指定Label显示的字的个数
-	///
-	/// - Parameter number: 个数
-	@MainActor public func specifiesTheNumberOfWordsToDisplay(number: Int) {
-		guard let content = base.text else {return}
-		let attributedString : NSMutableAttributedString = NSMutableAttributedString(string: content)
-		if content.count < number {return}
-		attributedString.deleteCharacters(in: NSMakeRange(number, content.count - number))
-		base.attributedText = attributedString
-		base.sizeToFit()
-	}
 }
 
 public extension UILabel {
@@ -72,12 +60,6 @@ public extension UILabel {
 	}
 	
 	@discardableResult
-	func withBackgroundColor(_ color: UIColor) -> UILabel {
-		self.backgroundColor = color
-		return self
-	}
-	
-	@discardableResult
 	func withTextAligment(_ aligment: NSTextAlignment) -> UILabel {
 		self.textAlignment = aligment
 		return self
@@ -86,19 +68,6 @@ public extension UILabel {
 	@discardableResult
 	func withNumberOfLines(_ lines: Int) -> UILabel {
 		self.numberOfLines = lines
-		return self
-	}
-	
-	@discardableResult
-	func withHidden(_ isHide: Bool) -> UILabel {
-		self.isHidden = isHide
-		return self
-	}
-	
-	@discardableResult
-	func withCornerRadius(_ radius: CGFloat) -> UILabel {
-		self.layer.cornerRadius = radius
-		self.layer.masksToBounds = true
 		return self
 	}
 }

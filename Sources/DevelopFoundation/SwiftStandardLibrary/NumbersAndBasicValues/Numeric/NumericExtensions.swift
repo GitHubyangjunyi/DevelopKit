@@ -18,17 +18,8 @@ public extension Numeric {
 		return self * 100
 	}
 	
-	var xdouble: Self {
-		return self * 2
-	}
-	
 	/// 求和
 	func sum<T: Numeric>(_ numbers: [T]) -> T {
 		return numbers.reduce(.zero, +)
-	}
-	
-	/// 乘法
-	func multiply<T: Numeric>(_ a: T, _ b: T) -> T {
-		return a * b
 	}
 }

@@ -44,21 +44,6 @@ public extension Collection {
 	func filled(or defaultCollection: Self) -> Self {
 		isNotEmpty ? self : defaultCollection
 	}
-	
-	/// 如果只包含一个元素则返回元素, 否则返回空
-	var singleElement: Element? {
-		containsSingleElement ? first : nil
-	}
-	
-	/// 只包括一个元素或无元素
-	var containsSingleElementOrEmpty: Bool {
-		count <= 1
-	}
-	
-	/// 只包含一个元素
-	var containsSingleElement: Bool {
-		count == 1
-	}
 }
 
 public extension Collection where Element: Equatable {
@@ -66,11 +51,5 @@ public extension Collection where Element: Equatable {
 	var areAllSame: Bool {
 		guard let firstElement = first else { return true } // 空集合视为相同
 		return allSatisfy { $0 == firstElement }
-	}
-	
-	/// 获取统一的值（如果所有元素相同），否则返回 nil
-	var unifiedValue: Element? {
-		guard areAllSame else { return nil }
-		return first
 	}
 }

@@ -54,21 +54,9 @@ public extension UIEdgeInsets {
 		UIEdgeInsets(top: top + y, left: left + x, bottom: bottom - y, right: right - x)
 	}
 	
-	func topInset(_ inset: CGFloat) -> UIEdgeInsets {
-		var insets = self
-		insets.top = insets.top + inset
-		return insets
-	}
-	
 	func top(_ padding: CGFloat) -> UIEdgeInsets {
 		var insets = self
 		insets.top = padding
-		return insets
-	}
-	
-	func leftInset(_ inset: CGFloat) -> UIEdgeInsets {
-		var insets = self
-		insets.left = insets.left + inset
 		return insets
 	}
 	
@@ -90,12 +78,6 @@ public extension UIEdgeInsets {
 		return insets
 	}
 	
-	func rightInset(_ inset: CGFloat) -> UIEdgeInsets {
-		var insets = self
-		insets.right = insets.right + inset
-		return insets
-	}
-	
 	func right(_ padding: CGFloat) -> UIEdgeInsets {
 		var insets = self
 		insets.right = padding
@@ -108,17 +90,6 @@ public extension UIEdgeInsets {
 	
 	var reversed: UIEdgeInsets {
 		UIEdgeInsets(top: -top, left: -left, bottom: -bottom, right: -right)
-	}
-	
-	var directionalEdgeInsets: NSDirectionalEdgeInsets {
-		switch UIApplication.shared.userInterfaceLayoutDirection {
-		case .leftToRight:
-			return NSDirectionalEdgeInsets(top: top, leading: left, bottom: bottom, trailing: right)
-		case .rightToLeft:
-			return NSDirectionalEdgeInsets(top: top, leading: right, bottom: bottom, trailing: left)
-		@unknown default:
-			fatalError("UNKNOWN DIRECTION")
-		}
 	}
 }
 
