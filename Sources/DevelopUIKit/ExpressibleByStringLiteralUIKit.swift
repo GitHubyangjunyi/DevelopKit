@@ -10,23 +10,11 @@ import DevelopFoundation
 
 extension String: GDCompatible {}
 
-//MARK: -- 字符串和颜色的关系
+// MARK: - 字符串和颜色的关系
 public extension String {
 	/// Hex字符串转为颜色
 	var uiColor: UIColor {
-		return UIColor.gd.hexString(self)
-	}
-}
-
-public extension ExpressibleByStringLiteral {
-	/// 十六进制字符串转十进制整数
-	var decimal: Int {
-		return Int(self as! String, radix: 16).orZero
-	}
-	
-	/// 复制到粘贴板
-	func copy() {
-		UIPasteboard.general.string = (self as! String)
+		UIColor.gd.hexString(self)
 	}
 }
 

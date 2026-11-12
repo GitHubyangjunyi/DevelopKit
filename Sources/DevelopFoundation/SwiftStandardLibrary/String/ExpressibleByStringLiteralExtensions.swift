@@ -20,6 +20,11 @@ public extension ExpressibleByStringLiteral {
 		}
 	}
 	
+	/// 十六进制字符串转十进制整数
+	var decimal: Int {
+		Int(self as! String, radix: 16).orZero
+	}
+	
 	/// 字符串转 Int
 	var int: Int? {
 		guard let doubleValue = Double(self as! String) else { return nil }
@@ -65,6 +70,7 @@ public extension ExpressibleByStringLiteral {
 		}
 		return dict
 	}
+	
 	/// URL中有中文的转码
 	var transcoding: String {
 		return (self as! String).addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? ""
