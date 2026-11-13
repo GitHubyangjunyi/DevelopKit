@@ -7,6 +7,32 @@
 
 import Foundation
 
+// MARK: - 针对MacAddress的单独扩展
+public extension String {
+	
+	/// 转换安卓格式的MAC地址为iOS格式（移除冒号并转大写）| 例如：将 "AA:BB:CC:DD" 转换为 "AABBCCDD"
+	var formattedMacAddress: String {
+		self.replace(of: ":", with: "").uppercased()
+	}
+	
+	/// 把本地不带冒号的mac码添加冒号
+	var addSeparatorToMac: String {
+		stride(from: 0, to: self.count, by: 2).map { index in
+			let start = self.index(self.startIndex, offsetBy: index)
+			let end = self.index(start, offsetBy: 2, limitedBy: self.endIndex) ?? self.endIndex
+			return String(self[start..<end])
+		}
+		.joined(separator: ":")
+	}
+	
+	/// 获取MAC地址的最后4位字符
+	var lastFourCharacters: String {
+		let new = self.replace(of: ":", with: "")
+		guard new.count > 4 else { return new }
+		return new.sub(from: new.count - 4)
+	}
+}
+
 public extension String {
 	var characterSet: CharacterSet {
 		CharacterSet(charactersIn: self)
