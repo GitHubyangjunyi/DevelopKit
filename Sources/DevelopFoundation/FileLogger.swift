@@ -27,7 +27,7 @@ public actor FileLogger {
 	
 	public nonisolated let maxFileSize: UInt64
 	
-	private let formatter = DateFormatter()
+	private nonisolated let formatter = DateFormatter()
 	private var didMarkSession = false
 	private var fileHandle: FileHandle?
 	
@@ -56,16 +56,24 @@ public actor FileLogger {
 		self.init(fileURL: fileURL, alsoPrints: alsoPrints, maxFileSize: maxFileSize)
 	}
 	
-	/// 写入一条日志（自动追加时间戳、来源和会话分隔标记，actor 内串行落盘）
+	/// 同步入口：调用瞬间同步求值消息并抓取时间戳（事件发生时刻），再转入 actor 串行落盘
+	/// - Note: 避免 Task 调度延迟导致时间戳/数据快照偏离事件发生时刻;相邻日志行序仍可能因调度交错,但每行携带事件时间可据此还原真实顺序
 	/// - Parameters:
 	///   - message: 日志内容
 	///   - source: 日志来源
-	public func log(_ message: sending @autoclosure () -> String, source: LogSource) {
+	public nonisolated func logSync(_ message: sending @autoclosure () -> String, source: LogSource) {
 		let text = message()
 		let timestamp = formatter.string(from: Date())
+		Task {
+			await self.append(text, timestamp: timestamp, source: source)
+		}
+	}
+	
+	/// actor 内串行落盘(含会话分隔标记与控制台输出)
+	private func append(_ text: String, timestamp: String, source: LogSource) {
 		if !didMarkSession {
 			didMarkSession = true
-			appendLine("===== App重新启动后新一轮日志开始 \(timestamp) =====")
+			appendLine("\n===== App重新启动后新一轮日志开始 \(timestamp) =====\n")
 		}
 		appendLine("\(timestamp) [\(source.name)] \(text)")
 		if alsoPrints {
