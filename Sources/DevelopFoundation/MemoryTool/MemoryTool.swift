@@ -43,8 +43,10 @@ public struct Mems<T> {
 	}
 	
 	/// 获得变量的内存数据（字符串格式）
-	///
-	/// - Parameter alignment: 决定了多少个字节为一组
+	/// - Parameters:
+	///   - v: <#v description#>
+	///   - alignment: 决定了多少个字节为一组
+	/// - Returns: <#description#>
 	public static func memStr(ofVal v: inout T, alignment: MemAlign? = nil) -> String {
 		let p = ptr(ofVal: &v)
 		return _memStr(p, MemoryLayout.stride(ofValue: v), alignment != nil ? alignment!.rawValue : MemoryLayout.alignment(ofValue: v))
@@ -56,8 +58,10 @@ public struct Mems<T> {
 	}
 	
 	/// 获得引用所指向的内存数据（字符串格式）
-	///
-	/// - Parameter alignment: 决定了多少个字节为一组
+	/// - Parameters:
+	///   - v: <#v description#>
+	///   - alignment: 决定了多少个字节为一组
+	/// - Returns: <#description#>
 	public static func memStr(ofRef v: T, alignment: MemAlign? = nil) -> String {
 		let p = ptr(ofRef: v)
 		return _memStr(p, malloc_size(p), alignment != nil ? alignment!.rawValue : MemoryLayout.alignment(ofValue: v))

@@ -13,7 +13,7 @@ public struct QRCodeImageFactory {
 	/// - Parameters:
 	///   - content: 二维码内容 内容会自动被 urlencode
 	///   - size: 生成图片的大小
-	///   - logo: 二维码中间的logo
+	///   - isLogo: 二维码中间的logo
 	///   - logoSize: logo的大小
 	///   - logoRoundCorner: logo的圆角大小，设置则有，不设置则没有
 	/// - Returns: UIImage
